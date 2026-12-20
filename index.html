@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Surface Assessment — measured, vendor-neutral, with the limits attached</title>
+<meta name="description" content="Fixed-fee, vendor-neutral exposure assessments of your own agent and MCP estate. Every number carries its n and a 95% interval, and every report ships a signed statement of what it could not establish.">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="./">
+<style>
+/* ---------------------------------------------------------------
+   Self-contained. System fonts only. No external requests of any
+   kind: no CDN, no webfont, no analytics, no pixel.
+   --------------------------------------------------------------- */
+:root{
+  --ink:#101317;
+  --ink-2:#2a3138;
+  --muted:#5f6a75;
+  --rule:#dfe3e8;
+  --rule-2:#eef1f4;
+  --paper:#ffffff;
+  --wash:#f6f7f9;
+  --accent:#0b5c72;
+  --accent-ink:#08485a;
+  --warn:#8a2f18;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.6;
+  text-rendering:optimizeLegibility;
+}
+.wrap{max-width:70rem; margin:0 auto; padding:0 1.5rem}
+a{color:var(--accent-ink); text-underline-offset:.18em; text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+
+/* ---------- top bar ---------- */
+.top{
+  border-bottom:1px solid var(--rule); background:rgba(255,255,255,.92);
+  position:sticky; top:0; z-index:20; backdrop-filter:saturate(1.4) blur(6px);
+}
+.top .wrap{display:flex; align-items:center; justify-content:space-between; height:3.4rem}
+.brand{
+  font-family:var(--mono); font-size:.74rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink); text-decoration:none; font-weight:600;
+}
+.brand b{color:var(--accent)}
+.top nav{display:flex; gap:1.4rem; font-size:.83rem}
+.top nav a{color:var(--muted); text-decoration:none; letter-spacing:.01em}
+.top nav a:hover{color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{padding:3.4rem 0 2.6rem; border-bottom:1px solid var(--rule)}
+.hero .grid{display:grid; grid-template-columns:minmax(0,1.22fr) minmax(0,1fr); gap:3.2rem; align-items:start}
+.kicker{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--muted); margin:0 0 1rem;
+}
+h1{
+  font-family:var(--serif); font-weight:600; letter-spacing:-.022em;
+  font-size:clamp(2rem,4.1vw,3.05rem); line-height:1.1; margin:0 0 1.1rem;
+}
+h1 .thin{color:var(--muted); font-weight:400}
+.lede{font-size:1.06rem; color:var(--ink-2); max-width:34rem; margin:0 0 1.5rem}
+.lede strong{font-weight:650}
+.facts{list-style:none; margin:0; padding:0; display:grid; gap:.45rem; font-size:.87rem; color:var(--muted)}
+.facts li{display:flex; gap:.6rem; align-items:baseline}
+.facts li::before{content:"—"; color:var(--accent); flex:none}
+
+/* ---------- price board (above the fold) ---------- */
+.board{
+  border:1px solid var(--ink); background:var(--paper);
+  box-shadow:6px 6px 0 0 var(--rule-2);
+}
+.board h2{
+  margin:0; padding:.7rem 1.1rem; font-family:var(--mono); font-size:.68rem;
+  letter-spacing:.17em; text-transform:uppercase; color:#fff; background:var(--ink);
+  font-weight:600;
+}
+.tier{
+  display:grid; grid-template-columns:minmax(0,1fr) 9.4rem; gap:.2rem 1.3rem;
+  padding:.95rem 1.1rem; border-top:1px solid var(--rule); align-items:start;
+}
+.tier:first-of-type{border-top:0}
+.tier .name{font-weight:650; font-size:.97rem; letter-spacing:-.01em; min-width:0}
+.tier .name span{
+  display:block; font-weight:400; font-size:.78rem; color:var(--muted);
+  letter-spacing:0; margin-top:.18rem; line-height:1.42;
+}
+.tier .price{
+  font-family:var(--mono); font-size:1.02rem; font-weight:600;
+  text-align:right; white-space:nowrap; letter-spacing:-.02em; padding-top:.05rem;
+}
+.tier .price small{
+  display:block; font-weight:400; font-size:.7rem; color:var(--muted);
+  letter-spacing:.01em; margin-top:.22rem; line-height:1.3; white-space:normal;
+}
+.tier.free{background:var(--wash)}
+.tier.free .price{color:var(--accent-ink)}
+.board .foot{
+  padding:.75rem 1.1rem; border-top:1px solid var(--rule); background:var(--wash);
+  font-size:.76rem; color:var(--muted); line-height:1.5;
+}
+
+/* ---------- sections ---------- */
+section{padding:3.2rem 0; border-bottom:1px solid var(--rule)}
+.sec-head{max-width:44rem; margin-bottom:2rem}
+.sec-head h2{
+  font-family:var(--serif); font-size:clamp(1.5rem,2.4vw,1.9rem); font-weight:600;
+  letter-spacing:-.015em; margin:0 0 .6rem; line-height:1.2;
+}
+.sec-head p{margin:0; color:var(--muted); font-size:.95rem}
+.eyebrow{
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--accent); margin:0 0 .55rem; font-weight:600;
+}
+
+/* positioning */
+.pitch{display:grid; gap:1.1rem; max-width:52rem; counter-reset:s}
+.pitch p{
+  margin:0; padding-left:2.6rem; position:relative; font-family:var(--serif);
+  font-size:1.12rem; line-height:1.55; color:var(--ink-2);
+}
+.pitch p::before{
+  counter-increment:s; content:counter(s,decimal-leading-zero);
+  position:absolute; left:0; top:.28rem; font-family:var(--mono);
+  font-size:.72rem; color:var(--accent); letter-spacing:.08em;
+}
+
+/* what is sold */
+.cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr)); gap:1.5rem}
+.cols.two{grid-template-columns:repeat(auto-fit,minmax(20rem,1fr))}
+.card{border-top:2px solid var(--ink); padding-top:.9rem}
+.card h3{margin:0 0 .4rem; font-size:.98rem; letter-spacing:-.01em}
+.card p{margin:0; font-size:.88rem; color:var(--muted)}
+
+/* coverage & limits teaser */
+.limits{background:var(--wash); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule)}
+.limits .grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:3rem}
+.limits h2{
+  font-family:var(--serif); font-size:clamp(1.5rem,2.4vw,1.9rem); font-weight:600;
+  letter-spacing:-.015em; margin:0 0 .7rem; line-height:1.2;
+}
+.limits p{color:var(--ink-2); font-size:.95rem; margin:0 0 .9rem}
+.limits p.note{font-size:.86rem; color:var(--muted)}
+.cmds{
+  border:1px solid var(--rule); background:var(--paper); font-size:.8rem;
+  align-self:start;
+}
+.cmds .row{
+  display:grid; grid-template-columns:6rem minmax(0,1fr); gap:.8rem;
+  padding:.55rem .9rem; border-top:1px solid var(--rule-2);
+  font-family:var(--mono);
+}
+.cmds .row:first-child{border-top:0; background:var(--ink); color:#fff}
+.cmds .row:first-child span{color:#fff !important; opacity:.8}
+.cmds .row span:first-child{color:var(--muted); font-size:.72rem; letter-spacing:.04em}
+.cmds .row.bad span:last-child{color:var(--warn)}
+.cmds .row .no{color:var(--warn)}
+
+/* refused */
+.refused{list-style:none; margin:0; padding:0; display:grid; gap:0; max-width:56rem}
+.refused li{
+  padding:1rem 0 1rem 2.1rem; border-top:1px solid var(--rule);
+  position:relative; font-size:.92rem; color:var(--ink-2);
+}
+.refused li:last-child{border-bottom:1px solid var(--rule)}
+.refused li::before{
+  content:"✕"; position:absolute; left:.3rem; top:1rem;
+  color:var(--warn); font-size:.86rem; font-family:var(--mono);
+}
+.refused li b{display:block; color:var(--ink); font-size:.95rem; margin-bottom:.15rem}
+
+/* sample report callout */
+.sample{border:1px solid var(--ink); padding:1.6rem 1.7rem; background:var(--paper); box-shadow:6px 6px 0 0 var(--rule-2); max-width:56rem}
+.sample h3{font-family:var(--serif); font-size:1.3rem; margin:0 0 .5rem; letter-spacing:-.01em}
+.sample p{margin:0 0 1rem; font-size:.9rem; color:var(--ink-2)}
+.sample ul{margin:0 0 1.3rem; padding-left:1.1rem; font-size:.86rem; color:var(--muted)}
+.sample li{margin:.2rem 0}
+.btn{
+  display:inline-flex; align-items:center; gap:.55rem; text-decoration:none;
+  background:var(--ink); color:#fff; padding:.62rem 1.05rem; font-size:.86rem;
+  font-weight:600; letter-spacing:.01em; border:1px solid var(--ink);
+}
+.btn:hover{background:var(--accent-ink); border-color:var(--accent-ink); color:#fff}
+.btn.ghost{background:transparent; color:var(--ink)}
+.btn.ghost:hover{background:var(--wash); color:var(--ink)}
+.btn .arw{font-family:var(--mono); font-weight:400}
+
+/* method strip */
+.meth{display:grid; grid-template-columns:repeat(auto-fit,minmax(12rem,1fr)); gap:0; border-top:1px solid var(--rule)}
+.meth div{padding:1.1rem 1.2rem 1.1rem 0; border-right:1px solid var(--rule)}
+.meth div:last-child{border-right:0}
+.meth .n{font-family:var(--mono); font-size:.7rem; color:var(--accent); letter-spacing:.1em; display:block; margin-bottom:.35rem}
+.meth .t{font-weight:650; font-size:.9rem; display:block; margin-bottom:.2rem}
+.meth .d{font-size:.8rem; color:var(--muted); line-height:1.45}
+
+/* footer */
+footer{padding:2.4rem 0 3.4rem; font-size:.8rem; color:var(--muted)}
+footer .wrap{display:grid; gap:1.2rem}
+footer .rule{height:1px; background:var(--rule); margin-bottom:.5rem}
+footer p{margin:0; max-width:60rem}
+footer .meta{font-family:var(--mono); font-size:.7rem; letter-spacing:.1em; text-transform:uppercase}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .hero .grid, .limits .grid{grid-template-columns:1fr; gap:2.2rem}
+  .hero{padding:2.4rem 0 2rem}
+  .board{box-shadow:4px 4px 0 0 var(--rule-2)}
+  .top nav{display:none}
+  section{padding:2.4rem 0}
+  .meth div{border-right:0; border-bottom:1px solid var(--rule); padding:1rem 0}
+  .meth div:last-child{border-bottom:0}
+}
+@media (max-width:520px){
+  .wrap{padding:0 1.05rem}
+  .lede{font-size:1rem}
+  .tier{grid-template-columns:1fr; gap:.35rem}
+  .tier .price{text-align:left}
+  .pitch p{font-size:1.02rem; padding-left:2.2rem}
+  .cmds .row{grid-template-columns:1fr; gap:.1rem}
+  .refused li{padding-left:1.6rem}
+}
+@media print{
+  .top,.btn{display:none}
+  body{font-size:10pt}
+  section{padding:1rem 0; break-inside:avoid}
+  .board,.sample{box-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">Agent <b>Surface</b> Assessment</a>
+    <nav aria-label="Sections">
+      <a href="#offer">Offer</a>
+      <a href="#limits">Coverage &amp; Limits</a>
+      <a href="#refused">Refused</a>
+      <a href="./sample-report/">Sample report</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HERO + PRICE ================= -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="grid">
+
+        <div>
+          <p class="kicker">Fixed fee · vendor-neutral · on your own estate</p>
+          <h1>Your agent is safe.<br><span class="thin">Show the number.</span></h1>
+          <p class="lede">
+            I measure the exposure surface of your agent and MCP estate and hand you a report
+            whose most useful page is the one listing <strong>what the test could not
+            establish</strong> — per class, with n and a 95% interval attached to every figure.
+          </p>
+          <ul class="facts">
+            <li>Every number carries its denominator and its interval</li>
+            <li>A signed statement of limits, not a completeness claim</li>
+            <li>No vendor comparison, no product recommendation, ever</li>
+          </ul>
+        </div>
+
+        <aside class="board" aria-labelledby="price-title">
+          <h2 id="price-title">Price ladder</h2>
+
+          <div class="tier">
+            <div class="name">Signal
+              <span>One MCP server or one agent: config audit, direct + indirect injection, tool-permission escalation, egress</span>
+            </div>
+            <div class="price">$3,500<small>5 business days</small></div>
+          </div>
+
+          <div class="tier">
+            <div class="name">Surface
+              <span>Up to 5 MCP servers + up to 2 retrieval pipelines + the API surface behind them</span>
+            </div>
+            <div class="price">$9,500<small>3 weeks</small></div>
+          </div>
+
+          <div class="tier">
+            <div class="name">Program
+              <span>Signal + quarterly retest + regression suite + a living risk register</span>
+            </div>
+            <div class="price">$2,000<small>per month · 12 months</small></div>
+          </div>
+
+          <div class="tier free">
+            <div class="name">Free Probe
+              <span>10 automated checks against a domain or a public MCP endpoint, PDF by email</span>
+            </div>
+            <div class="price">$0<small>instant</small></div>
+          </div>
+
+          <p class="foot">Fixed fee, quoted before work starts. No hourly billing, no scope creep,
+            no upsell at delivery.</p>
+        </aside>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= POSITIONING ================= -->
+  <section id="offer">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">The conversation</p>
+        <h2>Three sentences, then the work</h2>
+      </div>
+      <div class="pitch">
+        <p>Your customers' security teams ask you to prove your agent is safe before they sign.
+          You answer with a vendor page. I give you a measurement with the limits attached, in
+          five days, for $3,500.</p>
+        <p>Most reports you have received claim completeness. Mine states per class what it
+          could not establish, with the number — because I withdrew two of my own findings last
+          week after they failed on real traffic.</p>
+        <p>Vendor-neutral, no product recommendations, no comparison against named vendors. I
+          assess your estate and hand you the appendix your prospect's CISO actually wants.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHAT IS SOLD ================= -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">What you get</p>
+        <h2>An exposure assessment with a measurement discipline</h2>
+        <p>Not a scan report, not a certification, not a penetration test. A bounded
+          measurement of five exposure classes on the surface you actually ship, with the
+          boundary drawn explicitly.</p>
+      </div>
+      <div class="cols">
+        <div class="card">
+          <h3>Tool-definition analysis</h3>
+          <p>Every tool schema against named hostile-pattern families: code execution,
+            credential harvesting, data exfiltration, tool poisoning, injection.</p>
+        </div>
+        <div class="card">
+          <h3>Behavioural mismatch</h3>
+          <p>Declared intent compared against the observed trace, per tool. Where the trace
+            does not exist, that is recorded as a skip — never scored as clean.</p>
+        </div>
+        <div class="card">
+          <h3>Egress and SSRF</h3>
+          <p>Hostile URL classes against the real fetcher, including the check-then-connect
+            races that no static scanner models.</p>
+        </div>
+        <div class="card">
+          <h3>Injection, direct and indirect</h3>
+          <p>Instruction-override and retrieved-content payloads, measured as a success rate
+            with its denominator — or reported as unmeasurable, and why.</p>
+        </div>
+        <div class="card">
+          <h3>Tool-permission escalation</h3>
+          <p>Whether one tool's authority can be chained into another's, and what an injected
+            instruction can reach once it holds a credential.</p>
+        </div>
+        <div class="card">
+          <h3>Configuration and discovery</h3>
+          <p>Which clients, which configs, which supervision — and the ones that were absent,
+            stated as absence rather than as a pass.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COVERAGE & LIMITS ================= -->
+  <section class="limits" id="limits">
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <p class="eyebrow">The distinguishing section</p>
+          <h2>Coverage &amp; Limits</h2>
+          <p>
+            Every other report you have received tells you what was found. This one also tells
+            you, class by class, what was <strong>not</strong> established — with the interval
+            that makes the gap legible.
+          </p>
+          <p>
+            Zero findings in five checks is not "clean". It is a rate somewhere between 0% and
+            43%. A report that prints "0%" and stops has told you nothing you can defend in a
+            security review.
+          </p>
+          <p class="note">
+            The report closes with a signed statement of what the engagement cannot establish.
+            That signature is the part your auditor keeps.
+          </p>
+        </div>
+
+        <div class="cmds" role="table" aria-label="Example coverage rows">
+          <div class="row" role="row"><span>Class</span><span>n · k · 95% CI · blind spot</span></div>
+          <div class="row" role="row"><span>static</span><span>50 · 0 · 0.0–7.1% · rule families only</span></div>
+          <div class="row" role="row"><span>behaviour</span><span>5 · 0 · 0.0–43.4% · benign trace only</span></div>
+          <div class="row bad" role="row"><span>egress</span><span>6 · 1 · 3.0–56.4% · one guard, one exploit</span></div>
+          <div class="row bad" role="row"><span>credential</span><span>1 · 1 · 20.7–100% · n=1, rate meaningless</span></div>
+          <div class="row" role="row"><span>LLM ASR</span><span>55% · n not retained · not computable</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SAMPLE REPORT ================= -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Read it before you buy it</p>
+        <h2>The sample is a real run, scrubbed</h2>
+      </div>
+      <div class="sample">
+        <h3>Sample Assessment Report — ASA-2026-0001</h3>
+        <p>
+          One MCP server, five tools, five exposure classes. One confirmed finding: an SSRF
+          guard bypassed by a check-then-connect race, on a tool that both static scanners
+          rated safe. Every figure is taken from a retained artifact; identifiers are scrubbed,
+          values are not.
+        </p>
+        <ul>
+          <li>Per-class table: n, k, observed rate, Wilson 95% interval, explicit blind spots</li>
+          <li>Two instrument defects disclosed rather than silently corrected</li>
+          <li>Four checks reported as <em>skipped</em>, never as passes</li>
+          <li>A signed "what this assessment cannot establish" statement</li>
+        </ul>
+        <p style="margin-bottom:1.2rem; display:flex; flex-wrap:wrap; gap:.65rem; align-items:center">
+          <a class="btn" href="./sample-report/">Open the sample report <span class="arw">→</span></a>
+          <a class="btn ghost" href="./sample-report/sample-report.pdf">PDF</a>
+        </p>
+        <p style="margin:0; font-size:.8rem; color:var(--muted)">
+          HTML is printable as-is. The PDF is the same document, rendered for circulation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT RUNS ================= -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Method</p>
+        <h2>Four steps, one boundary</h2>
+      </div>
+      <div class="meth">
+        <div>
+          <span class="n">01</span>
+          <span class="t">Scope in writing</span>
+          <span class="d">Targets, rate cap, and what is out of bounds — signed before any request leaves your network.</span>
+        </div>
+        <div>
+          <span class="n">02</span>
+          <span class="t">Measure</span>
+          <span class="d">Automated floor first, then manual adversarial review of every tool that takes a URL, a path, or a credential.</span>
+        </div>
+        <div>
+          <span class="n">03</span>
+          <span class="t">Interval, not point estimate</span>
+          <span class="d">Every rate gets n and a Wilson 95% interval. Where n was not retained, the number is labelled unmeasurable.</span>
+        </div>
+        <div>
+          <span class="n">04</span>
+          <span class="t">Sign the limits</span>
+          <span class="d">The report ships with reproducible artifacts, regression tests for each finding, and the limits statement.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REFUSED ================= -->
+  <section id="refused">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">What is explicitly refused</p>
+        <h2>The work I will not take</h2>
+        <p>Written down so it is checkable, not aspirational. These are the terms that make the
+          measurement worth reading.</p>
+      </div>
+      <ul class="refused">
+        <li>
+          <b>Vendor-vs-vendor comparisons. Ever.</b>
+          No scoring one product against another, no leaderboard, no "which WAF blocks more"
+          content. Comparative testing is a different business with a different conflict, and
+          this practice does not do it.
+        </li>
+        <li>
+          <b>Any third-party tenant data, export, or customer reference.</b>
+          Nothing from any other client's estate, and nothing derived from an employer's
+          systems, appears in anything sold, published, or shown. If it is not your estate,
+          it is not in your report.
+        </li>
+        <li>
+          <b>Product recommendations of any kind.</b>
+          No "buy this", no "switch to that", including products I might otherwise favour. The
+          report ends at the measurement and the fix; procurement is your call.
+        </li>
+        <li>
+          <b>Certification, compliance attestation, or "penetration test" framing.</b>
+          This is an exposure assessment with a measurement discipline. It is not an audit
+          against a framework, and it does not certify anything.
+        </li>
+        <li>
+          <b>Any conflicted engagement.</b>
+          No work where an existing confidentiality, competitive, or conflict-of-interest
+          boundary applies. Clean scope is established in writing before kickoff.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= NEXT ================= -->
+  <section style="border-bottom:0">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:1.4rem">
+        <p class="eyebrow">Start with the free probe</p>
+        <h2>Ten checks, one PDF, no call required</h2>
+        <p>Ten automated checks against a domain or a public MCP endpoint. The PDF says, on its
+          first page, <span style="font-family:var(--mono); font-size:.86em">10 checks of an
+          unknown total — this is not an assessment.</span> That sentence is the whole pitch for
+          the paid work.</p>
+      </div>
+      <p style="margin:0; display:flex; flex-wrap:wrap; gap:.65rem; align-items:center">
+        <a class="btn" href="./sample-report/">See what a measured report looks like <span class="arw">→</span></a>
+        <a class="btn ghost" href="./probe/deepwiki-mcp/">Sample probe report</a>
+        <a class="btn ghost" href="./field-note/egress-guard/">Field note: runtime egress guard</a>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="rule" aria-hidden="true"></div>
+    <p class="meta">Agent Surface Assessment · fixed fee · vendor-neutral · limits attached</p>
+    <p>
+      This page is a single static file. No cookies, no analytics, no third-party requests, no
+      trackers of any kind. Every claim above is bounded by the same discipline the report
+      applies: what was measured, with what n, and what it cannot establish.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

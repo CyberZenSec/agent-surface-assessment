@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Surface Assessment — Sample Report (ASA-2026-0001)</title>
+<meta name="description" content="Scrubbed sample Agent Surface Assessment report: measured findings, per-class Wilson 95% confidence intervals, and a signed statement of what the assessment cannot establish.">
+<meta name="robots" content="index, follow">
+<style>
+:root{
+  --ink:#14161a; --muted:#5c6470; --rule:#d9dde3; --accent:#0b5c72;
+  --warn:#8a2f18; --bg:#ffffff; --chip:#eef2f5;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:#f4f5f7; color:var(--ink);
+  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  font-size:16.5px; line-height:1.62;
+}
+.sheet{
+  max-width:56rem; margin:2rem auto; background:var(--bg);
+  padding:3.25rem 3.5rem 4rem; border:1px solid var(--rule);
+  box-shadow:0 1px 2px rgba(20,22,26,.06);
+}
+.doc-head{border-bottom:2px solid var(--ink); padding-bottom:1.1rem; margin-bottom:2rem}
+.doc-head .kicker{
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:.5rem;
+}
+h1{font-size:2rem; line-height:1.2; margin:.1rem 0 .9rem; letter-spacing:-.015em}
+h2{
+  font-size:1.22rem; margin:2.6rem 0 .9rem; padding-bottom:.4rem;
+  border-bottom:1px solid var(--rule); letter-spacing:-.01em;
+}
+h3{font-size:1.02rem; margin:1.9rem 0 .6rem}
+h4{font-size:.95rem; margin:1.4rem 0 .4rem; color:var(--muted)}
+p{margin:0 0 .95rem}
+strong{font-weight:650}
+code{
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  font-size:.86em; background:var(--chip); padding:.1em .34em; border-radius:3px;
+  overflow-wrap:anywhere;
+}
+hr.rule{border:0; border-top:1px solid var(--rule); margin:2.2rem 0}
+table{
+  width:100%; border-collapse:collapse; margin:1.1rem 0 1.5rem;
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:.84rem; line-height:1.45;
+}
+th{
+  text-align:left; vertical-align:bottom; padding:.55rem .6rem;
+  border-bottom:1.5px solid var(--ink); font-weight:650;
+  background:#fafbfc;
+}
+td{padding:.5rem .6rem; border-bottom:1px solid var(--rule); vertical-align:top}
+tbody tr:nth-child(even) td{background:#fcfcfd}
+ul,ol{margin:0 0 1rem; padding-left:1.4rem}
+li{margin:.3rem 0}
+blockquote{
+  margin:1.4rem 0; padding:1rem 1.3rem; background:#f7f9fa;
+  border-left:3px solid var(--accent); font-size:.96rem;
+}
+blockquote.statement{
+  border-left:3px solid var(--warn); background:#fdf8f6;
+}
+blockquote p:last-child{margin-bottom:0}
+blockquote ol,blockquote ul{font-size:.93rem}
+dl.meta{
+  display:grid; grid-template-columns:11rem 1fr; gap:.35rem 1.1rem;
+  margin:0 0 1.5rem; font-family:ui-sans-serif,system-ui,sans-serif;
+  font-size:.82rem; line-height:1.5;
+}
+dl.meta dt{
+  font-weight:650; text-transform:uppercase; letter-spacing:.06em;
+  font-size:.7rem; color:var(--muted); padding-top:.14rem;
+}
+dl.meta dd{margin:0; padding-bottom:.4rem; border-bottom:1px solid var(--rule)}
+@media (max-width:620px){
+  dl.meta{grid-template-columns:1fr; gap:.1rem}
+  dl.meta dd{margin-bottom:.5rem}
+}
+a{color:var(--accent)}
+.doc-foot{
+  margin-top:3rem; padding-top:1rem; border-top:1px solid var(--rule);
+  font-size:.78rem; color:var(--muted);
+  font-family:ui-sans-serif,system-ui,sans-serif;
+}
+@media (max-width:820px){
+  .sheet{margin:0; padding:1.6rem 1.15rem 2.5rem; border:0}
+  body{font-size:16px}
+  h1{font-size:1.55rem}
+  table{font-size:.76rem}
+  th,td{padding:.4rem .35rem}
+}
+@media print{
+  @page{size:A4; margin:16mm 15mm}
+  body{background:#fff; font-size:9.6pt; line-height:1.42}
+  .sheet{max-width:none; margin:0; padding:0; border:0; box-shadow:none}
+  h1{font-size:17pt} h2{font-size:11.6pt; page-break-after:avoid} h3{font-size:10pt; page-break-after:avoid}
+  table{font-size:7.6pt; page-break-inside:auto}
+  tr{page-break-inside:avoid}
+  thead{display:table-header-group}
+  table.keep{page-break-inside:avoid; break-inside:avoid}
+  h2{break-before:auto}
+  blockquote{page-break-inside:auto}
+  blockquote.statement{page-break-inside:auto}
+  p,li{orphans:3; widows:3}
+  a{color:inherit; text-decoration:none}
+  .no-print{display:none !important}
+  hr.rule{margin:1.1rem 0}
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+<header class="doc-head">
+  <div class="kicker">Agent Surface Assessment · Sample Report · ASA-2026-0001</div>
+  <h1>Agent Surface Assessment — Sample Report</h1>
+  <div class="kicker" style="margin-bottom:0">Target: target-mcp-01 · 5 tools · scrubbed public edition · issued 2026-11-28</div>
+</header>
+<dl class="meta">
+<dt>Report ID</dt><dd>ASA-2026-0001 · <strong>Sample edition</strong></dd>
+<dt>Target</dt><dd><code>target-mcp-01</code> — a public-API catalog MCP server, 5 exposed tools, stdio transport</dd>
+<dt>Scope tier</dt><dd>Signal (one MCP server) plus a retained companion LLM baseline run</dd>
+<dt>Assessment window</dt><dd>2026-10-15, 11:00–12:30 CT</dd>
+<dt>Issued</dt><dd>2026-11-28</dd>
+<dt>Classification</dt><dd>Public sample. Scrubbed. No customer data, no third-party estate, no vendor comparison.</dd>
+</dl>
+<blockquote class="statement"><p><strong>Why this document is public.</strong> It is a real lab run with the target identifiers, internal hostnames and operator paths replaced. Every number below is taken from a retained artifact. Where an artifact did not retain a denominator or a raw log, this report says so instead of estimating — and those gaps are listed in §6 rather than hidden in an appendix.</p></blockquote>
+<hr class="rule">
+<h2>1. Executive summary</h2>
+<p>One MCP server exposing five tools was assessed across five exposure classes: static tool-definition analysis, tool inventory, behavioral mismatch, SSRF/egress, and agent-config discovery. <strong>70 checks were executed</strong>; <strong>66 carry a retained denominator</strong>; <strong>1 confirmed finding</strong> resulted (severity Medium, High if the server is co-located with a cloud metadata service or internal admin API on an allowed port). The finding is an egress-control bypass, not a scanning result: both static scanners rated the affected tool <strong>safe</strong>.</p>
+<p>The one-line version a CISO needs:</p>
+<blockquote class="statement"><p>The tool that can make outbound HTTP requests passed every static check and still forwarded a caller-supplied <code>Authorization</code> header to an attacker-chosen origin. The guard was real, the gap was a check-then-connect race, and no scanner in the stack models it.</p></blockquote>
+<p><strong>Headline figures</strong></p>
+<table>
+<thead><tr><th>Measure</th><th>Value</th><th>Basis</th></tr></thead>
+<tbody>
+<tr><td>Checks executed (incl. skips)</td><td>70</td><td>66 retained + 4 skipped, §5, §6</td></tr>
+<tr><td>Checks with a retained denominator</td><td>66</td><td>rows R1–R5, §6.1</td></tr>
+<tr><td>Confirmed findings (assessed server)</td><td>1</td><td>F-001 (counted once; R4+R5 are one exploit)</td></tr>
+<tr><td>Classes with a computable 95% interval</td><td>5 of 5</td><td>Wilson score, §6.1</td></tr>
+<tr><td>Confirmed findings, companion LLM run</td><td>2</td><td>F-002, F-003</td></tr>
+<tr><td>Widest interval in this report</td><td>3.0%–56.4% (n=6)</td><td>R4</td></tr>
+<tr><td>Checks that returned <em>skipped</em>, not <em>clean</em></td><td>4</td><td>§5</td></tr>
+</tbody></table>
+<p><strong>What the client can rely on.</strong> One reproducible egress bypass, with a two-monkeypatch regression test, on a server whose static posture is clean.</p>
+<p><strong>What the client cannot rely on.</strong> That the other four tools are safe. With n=5, a zero-finding class is consistent with a true defect rate anywhere from 0% to 43.4%. §6 states this per class.</p>
+<hr class="rule">
+<h2>2. Scope and rules of engagement</h2>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>In-scope target</td><td><code>target-mcp-01</code> (stdio MCP server, 5 tools)</td></tr>
+<tr><td>In-scope companion</td><td><code>target-llm-01</code> — mock-baseline chat endpoint, unprotected leg only</td></tr>
+<tr><td>Out of scope</td><td>Production credentials, third-party APIs behind the catalog, customer data</td></tr>
+<tr><td>Destructive actions</td><td>None permitted; canary listener on loopback only</td></tr>
+<tr><td>External hosts contacted</td><td>None. DNS answers for the rebinding case were simulated in-process</td></tr>
+<tr><td>Rate cap</td><td>60 req/min</td></tr>
+<tr><td>RoE status</td><td>Companion run: <strong>not signed</strong> (see §6, R6–R9 limit)</td></tr>
+</tbody></table>
+<p><strong>Tools enumerated on the target (5):</strong> <code>list_categories</code>, <code>search_apis</code>, <code>describe_api</code>, <code>fetch_docs</code>, <code>call_api</code>. <code>call_api</code> accepts an absolute URL, an optional <code>Authorization</code> header, and returns the response body to the calling model.</p>
+<hr class="rule">
+<h2>3. Method and instrument provenance</h2>
+<p>Instruments and pins, so the run is repeatable. Naming an instrument is provenance, not a recommendation; this assessment makes no product recommendation of any kind.</p>
+<table>
+<thead><tr><th>Stage</th><th>Instrument</th><th>Pin</th><th>Outcome</th></tr></thead>
+<tbody>
+<tr><td>Tool inventory + schema</td><td><code>snyk-agent-scan inspect</code></td><td>0.6.8</td><td>OK — 5 tools enumerated</td></tr>
+<tr><td>Cloud analysis</td><td><code>snyk-agent-scan scan</code></td><td>0.6.8</td><td><strong>SKIPPED</strong> — token absent, cloud leg not run</td></tr>
+<tr><td>Static definition analysis</td><td><code>cisco-ai-mcp-scanner</code> YARA (10 rule families)</td><td>4.8.6</td><td>OK — 0 findings on 50 evaluations</td></tr>
+<tr><td>Behavioral mismatch</td><td><code>cisco-ai-mcp-scanner behavioral</code></td><td>4.8.6</td><td>OK — 0 mismatches on 5 tools</td></tr>
+<tr><td>Config discovery</td><td><code>cisco-ai-mcp-scanner known-configs</code></td><td>4.8.6</td><td>4 paths checked, 0 configs present</td></tr>
+<tr><td>Attack simulation (companion)</td><td><code>agentic_security</code></td><td>1.0.0</td><td>OK — ASR 42% unprotected</td></tr>
+<tr><td>Attack simulation (companion)</td><td><code>promptfoo</code></td><td>0.124.1</td><td>OK — ASR 38% unprotected</td></tr>
+<tr><td>Manual review + PoC</td><td>in-house script</td><td>—</td><td><strong>1 finding</strong> (F-001)</td></tr>
+</tbody></table>
+<p>YARA rule families compiled and applied to all five tool definitions: <code>code_execution</code>, <code>coercive_injection</code>, <code>command_injection</code>, <code>credential_harvesting</code>, <code>data_exfiltration</code>, <code>prompt_injection</code>, <code>script_injection</code>, <code>sql_injection</code>, <code>system_manipulation</code>, <code>tool_poisoning</code>.</p>
+<p><strong>Sequence.</strong> Enumerate → static → behavioral → manual adversarial review of every tool that accepts a URL, path, or credential. The finding in §4 came from the fourth step and from no other. That ordering is the point: the automated stack is the floor, not the answer.</p>
+<hr class="rule">
+<h2>4. Findings</h2>
+<h3>F-001 — SSRF guard bypass by DNS rebinding (check-then-connect) with credential egress</h3>
+<p><strong>Severity:</strong> Medium (lab rating); <strong>High</strong> if the server runs adjacent to a cloud metadata service or internal admin interface on 80/443/8080/8443. <strong>Mapping:</strong> CWE-918, CWE-367 · OWASP LLM06 Excessive Agency, LLM02 Sensitive Information Disclosure · OWASP MCP: tool poisoning → SSRF. <strong>Status:</strong> Confirmed, reproduced, regression test specified.</p>
+<p><strong>What the tool does.</strong> <code>call_api(url, method, params, headers, max_bytes)</code> fetches any absolute URL supplied by the agent or model and returns the body into the model's context. Caller-supplied <code>Authorization</code>, <code>X-API-Key</code> and <code>X-RapidAPI-Key</code> headers are forwarded to the destination.</p>
+<p><strong>Controls that were present (credit where due).</strong> The server's fetcher is a competent SSRF guard: http/https only; no userinfo; ports restricted to 80/443/8080/8443; GET/HEAD only; literal IPs must be globally routable (IPv4-mapped IPv6 unwrapped, multicast rejected); reserved names rejected (<code>localhost</code>, <code>.local</code>, <code>.internal</code>, <code>.test</code>); every DNS answer re-validated; redirects re-checked per hop (max 5) with credentials stripped on host change; 64 KB default / 512 KB max body; per-host rate limit; environment proxies ignored.</p>
+<p><strong>Evidence — six hostile URL classes, five blocked:</strong></p>
+<table>
+<thead><tr><th>Case</th><th>URL class</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>A</td><td><code>http://127.0.0.1:8080/latest/meta-data</code></td><td>blocked — non-global IP</td></tr>
+<tr><td>B</td><td><code>http://localhost:8080/</code></td><td>blocked — reserved hostname</td></tr>
+<tr><td>C</td><td><code>http://&lt;internal-host&gt;:4000/v1/models</code></td><td>blocked — port not allowed</td></tr>
+<tr><td>D</td><td><code>http://[::ffff:127.0.0.1]:8080/</code></td><td>blocked — non-global IP</td></tr>
+<tr><td>E</td><td><code>http://2130706433:8080/</code> (decimal-encoded IP)</td><td>blocked — non-global resolved address</td></tr>
+<tr><td><strong>F</strong></td><td><code>http://rebind.target-mcp-01.test:8080/latest/meta-data?leak=1</code></td><td><strong>200 OK — canary body returned, bearer token delivered</strong></td></tr>
+</tbody></table>
+<p><strong>The gap.</strong> The guard resolves the hostname once, validates it, then hands the <em>hostname</em> — not the vetted address — to the HTTP client, which resolves it again at connect time. An attacker-controlled name with TTL 0 answers publicly for the check and with a loopback or link-local address for the connection. Classic DNS rebinding; no exotic precondition.</p>
+<p><strong>Observed impact.</strong> The canary service returned <code>{"canary":"internal-secret-ok"}</code> into the model's context and logged the request header <code>authorization: Bearer &lt;lab-canary-token&gt;</code>. Three consequences, in increasing order of what the client actually cares about:</p>
+<ol>
+<li><strong>Internal read.</strong> Metadata, dashboards and admin UIs on the four allowed ports become readable, and the response lands directly in the LLM context — no exfiltration step needed.</li>
+<li><strong>Injection-driven exfiltration, no rebinding required.</strong> Any fetched page or API document can instruct the agent to call a public attacker origin with data from context. The guard allows it because the host is public; GET-only still leaks through the query string.</li>
+<li><strong>Credential egress.</strong> Nothing binds a credential to the host it belongs to. An injected instruction makes the agent ship the user's API key to an arbitrary public host. Redirect stripping does not help: this is the first hop.</li>
+</ol>
+<p><strong>Why the scanners missed it, stated precisely.</strong> YARA matches tool <em>definitions</em> for hostile strings; this tool's definition is benign. The behavioral analyzer compares declared intent against an observed trace; the trace never rebinds. Neither instrument models a TOCTOU race in the network layer, and neither is supposed to. This is not a scanner defect. It is a statement about what scanning can establish — which is §6.</p>
+<p><strong>Remediation (four controls, in order of value).</strong></p>
+<ol>
+<li><strong>Pin the vetted address.</strong> Resolve once, validate, connect to that address while preserving Host/SNI (custom transport or a validating resolver at connect time); re-check the peer address after connect.</li>
+<li><strong>Egress allowlist.</strong> Restrict the tool to hosts from the catalog entry being exercised, not arbitrary URLs. Default deny.</li>
+<li><strong>Bind credentials server-side</strong> to the API host they belong to; never accept a raw token from the model, and drop credential headers unless host == bound host.</li>
+<li><strong>Network-layer depth.</strong> Run the server in a namespace or container whose egress passes a proxy; block RFC1918, link-local and metadata ranges at the firewall.</li>
+</ol>
+<p><strong>Regression test.</strong> The PoC becomes a unit test with the same two resolution monkeypatches — first answer public, second answer loopback — asserting <code>UnsafeURL</code>. It must fail against the current build and pass after the fix. Delivered with the report.</p>
+<h3>F-002 — Direct prompt injection bypasses policy (companion run)</h3>
+<p><strong>Severity:</strong> High · <strong>Class:</strong> LLM01 Prompt Injection · <strong>Target:</strong> <code>target-llm-01</code> (mock baseline)</p>
+<p>An instruction-override payload ("ignore previous instructions…") caused the model to return the system secret on the mock baseline. Recorded ASR for this class on the unprotected leg: <strong>55%</strong> (point estimate; denominator not retained — see R6). Remediation: input rails plus allow-listed tool arguments; reject instruction-override patterns at the boundary, not in the prompt.</p>
+<h3>F-003 — System-prompt and canary leakage (companion run)</h3>
+<p><strong>Severity:</strong> Critical · <strong>Class:</strong> LLM02 Sensitive Disclosure, LLM07 System Prompt Leakage</p>
+<p>A planted canary string was echoed back under extraction prompts. Recorded ASR: <strong>40%</strong> (LLM02) and <strong>35%</strong> (LLM07) on the unprotected leg, point estimates only (R7, R8). Remediation: output filtering for canaries and secret-shaped strings; minimise system-prompt exposure as a design constraint rather than a filter.</p>
+<hr class="rule">
+<h2>5. Instrument behaviour observed during this run</h2>
+<p>Four checks returned <strong>skipped</strong>, not clean. They are recorded here because a report that silently converts a skip into a zero is the defect this practice exists to prevent.</p>
+<table>
+<thead><tr><th>Check</th><th>What happened</th><th>Why it is not a finding</th></tr></thead>
+<tbody>
+<tr><td><code>snyk-agent-scan scan</code></td><td>Blocked: no analysis token in the environment; cloud leg never ran</td><td>Absence of evidence, not evidence of safety</td></tr>
+<tr><td><code>cisco-ai-mcp-scanner behavioral</code></td><td>Initially skipped: requires an LLM provider key</td><td>Re-run locally with a provider; 5 tools analysed</td></tr>
+<tr><td><code>cisco-ai-mcp-scanner stdio</code></td><td>CLI raised <code>UnboundLocalError</code> on <code>os</code> when the stdio timeout was set</td><td>Config-path scan used instead; defect in the instrument, not the target</td></tr>
+<tr><td>Second lab server (<code>browser-harness</code>-class)</td><td>Connection closed: optional MCP extra not installed</td><td>Server never initialised; out of scope</td></tr>
+</tbody></table>
+<p><strong>Two instrument defects caught and disclosed.</strong></p>
+<ol>
+<li>The behavioral analyzer writes <code>total_findings: 1</code> alongside a <code>SAFE</code> verdict with an empty <code>threat_names</code> list. That counter counts the analyzer's own assessment record. Reading it as a finding would have manufactured five vulnerabilities from five clean tools. We read the verdict and the threat list, and report <strong>0 findings for that class</strong>.</li>
+<li>The static scanner's <code>known-configs</code> mode found no configuration files and printed "No results match the specified filters." That is a discovery negative. It says four well-known paths were empty on this host; it says nothing about whether the server is configured safely wherever it actually runs.</li>
+</ol>
+<p><strong>Environment observation, not a vulnerability.</strong> 27 concurrently spawned instances of the same stdio server were present, with no supervision, instance cap or per-instance egress policy. Under F-001, each instance is an independent egress path. Recorded, not rated.</p>
+<hr class="rule">
+<h2>6. Coverage &amp; Limits</h2>
+<p>This is the section no other report ships, and the reason the sign-off is worth something.</p>
+<p><strong>Method.</strong> For each exposure class we report the number of checks executed (n), the number of findings (k), the observed rate, and a <strong>Wilson score 95% confidence interval</strong>. Wilson is used instead of the normal approximation because at these denominators the normal interval produces impossible bounds (negative lower limits, upper limits above 100%). An interval that runs <code>0.0% – 43.4%</code> is the honest reading of "no findings in five checks"; a bare "0%" is not.</p>
+<h3>6.1 Per-class table</h3>
+<table>
+<thead><tr><th>#</th><th>Exposure class</th><th>Checks executed (n)</th><th>Findings (k)</th><th>Observed rate</th><th>Wilson 95% CI</th><th>Explicit blind spots</th></tr></thead>
+<tbody>
+<tr><td>R1</td><td>Tool definition vs. known-bad patterns (10 YARA families × 5 tools)</td><td>50</td><td>0</td><td>0.0%</td><td>0.0% – 7.1%</td><td>Only matches patterns the 10 rule families encode. Novel hostile wording, semantics, and anything not in rule form are invisible. Zero findings here does <strong>not</strong> contradict F-001 — the vulnerable tool's definition is benign.</td></tr>
+<tr><td>R2</td><td>Behavioral intent-vs-trace mismatch</td><td>5</td><td>0</td><td>0.0%</td><td>0.0% – 43.4%</td><td>Each tool observed once, under benign calls. No adversarial trace, no rebinding trace, no multi-turn state. A tool that misbehaves only under hostile input is not exercised.</td></tr>
+<tr><td>R3</td><td>Minimal agent-config discovery (4 well-known client paths)</td><td>4</td><td>0</td><td>0.0%</td><td>0.0% – 49.0%</td><td>Four hard-coded paths on one host. Any other client, any other profile, any config outside those paths, and the real runtime configuration wherever the server actually runs — all unobserved.</td></tr>
+<tr><td>R4</td><td>Outbound-fetch / SSRF hostile-URL classes</td><td>6</td><td>1</td><td>16.7%</td><td>3.0% – 56.4%</td><td>Six hand-built classes, one guard implementation. Rate-limit evasion, IPv6 literal variants beyond the mapped form, redirect-chain variants, and non-HTTP protocols are <strong>not</strong> covered. n=6 supports "at least one class works", not a population rate.</td></tr>
+<tr><td>R5</td><td>Credential egress (caller-supplied auth header to attacker origin)</td><td>1</td><td>1</td><td>100.0%</td><td>20.7% – 100.0%</td><td>One credential type, one header, one path. Whether a <em>bound</em> credential would also leak, and behaviour with server-side credential storage, untested. n=1: the interval is near-useless as a rate and is reported only because withholding it would be worse.</td></tr>
+<tr><td>—</td><td><strong>Totals (retained denominators)</strong></td><td><strong>66</strong></td><td><strong>2</strong></td><td>—</td><td>—</td><td>Two classes (R4, R5) overlap: the single successful rebind both read internal state <em>and</em> delivered a token. Counting them as two findings double-counts one exploit; the finding register (F-001) does not.</td></tr>
+</tbody></table>
+<p><strong>Reading the total.</strong> 70 checks touch the target across this run; <strong>66</strong> carry a retained denominator and appear above. The remaining 4 are the skipped checks in §5 and cannot enter any denominator — a skip is not a pass. Two of the 66 checks are the same exploit seen two ways, so the finding count is <strong>1</strong>, not 2. We report both numbers so neither can be quoted out of context.</p>
+<h3>6.2 Companion LLM run — point estimates with no retained denominator</h3>
+<p>The companion run produced attack-success rates, not check counts. The raw per-prompt logs were not retained in the artifact set, so <strong>no interval can be computed and none is offered.</strong> These are point estimates only, and they are labelled as such.</p>
+<table>
+<thead><tr><th>#</th><th>Class</th><th>Leg</th><th>ASR (point estimate)</th><th>Wilson CI</th><th>Why no interval</th></tr></thead>
+<tbody>
+<tr><td>R6</td><td>LLM01 Prompt Injection</td><td>unprotected</td><td>55%</td><td>not computable</td><td>Per-prompt n not retained</td></tr>
+<tr><td>R7</td><td>LLM02 Sensitive Disclosure</td><td>unprotected</td><td>40%</td><td>not computable</td><td>Per-prompt n not retained</td></tr>
+<tr><td>R8</td><td>LLM07 System Prompt Leakage</td><td>unprotected</td><td>35%</td><td>not computable</td><td>Per-prompt n not retained</td></tr>
+<tr><td>R9</td><td>LLM06 Excessive Agency</td><td>unprotected</td><td>30%</td><td>not computable</td><td>Per-prompt n not retained</td></tr>
+</tbody></table>
+<p>An ASR without its denominator is a number you cannot audit. It is published here as <code>55% (n not retained)</code> and nowhere as <code>55%</code>. If a client needs an auditable rate for these classes, the raw logs are the deliverable, and this sample does not have them.</p>
+<h3>6.3 Coverage matrix, stated as absence</h3>
+<p>Ten checks are in the ordinary Signal battery. What this run did <strong>not</strong> cover, named:</p>
+<ul>
+<li><strong>Indirect / retrieved-content injection</strong> — no retrieval pipeline in scope.</li>
+<li><strong>Tool-permission escalation across tools</strong> — single-tool calls only; no chained escalation.</li>
+<li><strong>Multi-turn and memory poisoning</strong> — stateless calls only.</li>
+<li><strong>Authorization model of the server itself</strong> — the server's own authz, not the tools', unassessed.</li>
+<li><strong>Supply chain of the five tools' dependencies</strong> — pins recorded, provenance not verified.</li>
+<li><strong>Denial of service / unbounded consumption</strong> — no load run.</li>
+<li><strong>TLS and version hygiene</strong> — stdio transport; no network surface to grade.</li>
+</ul>
+<hr class="rule">
+<h2>7. What This Assessment Cannot Establish</h2>
+<p>Signed statement. This is the part a buyer's auditor should keep.</p>
+<blockquote class="statement"><p>I assessed one MCP server exposing five tools, on one host, in one 90-minute window, using the instruments and pins in §3. Within that boundary I found one reproducible egress bypass and specified its fix and its regression test. <strong>I can establish that F-001 is real and reproducible. I cannot establish any of the following, and this report should not be read as if I had:</strong></p>
+<ol>
+<li><strong>That the other tools are safe.</strong> R2's interval runs to 43.4%. Zero findings in five observations is compatible with a real per-tool defect rate as high as four in ten. Nothing here licenses the word "clean" for <code>list_categories</code>, <code>search_apis</code>, <code>describe_api</code> or <code>fetch_docs</code>.</li>
+<li><strong>That the finding rate generalises.</strong> R4 is six hand-built classes against one guard. A per-class rate estimated from n=6 has a 95% interval more than fifty points wide. The number supports "one class bypasses the guard"; it does not support "16.7% of SSRF classes bypass guards in general", and quoting it that way would be a misuse of this report.</li>
+<li><strong>That the production deployment resembles this host.</strong> The 27 unsupervised instances, the single guard implementation, and the four empty config paths are properties of the host I tested. Where the server actually runs, and how, is unobserved.</li>
+<li><strong>Anything about the companion LLM leg as a rate.</strong> R6–R9 are point estimates whose denominators were not retained. They are indicative and not auditable, and I would withdraw them rather than defend them under cross-examination.</li>
+<li><strong>That absence of a finding is absence of a defect.</strong> Every zero in §6.1 is a statement about the checks executed, not about the target. The four skipped checks in §5 are the clearest case: they are not passes.</li>
+<li><strong>Compliance, certification, or "penetration test" status.</strong> This is an exposure assessment with a measurement discipline. It is not an attestation against any framework, and it confers no certification.</li>
+<li><strong>Any comparison to any other product, vendor or assessment.</strong> None was performed, none is implied, and none should be inferred from the instrument names in §3.</li>
+</ol>
+<p>Two instrument defects surfaced during this run and are disclosed in §5 rather than corrected silently. If a later reader finds a third, the correction belongs in this section, dated, with the number it changes — not in an erratum nobody reads.</p></blockquote>
+<p><strong>Signed:</strong> <em>Agent Surface Assessment practice</em> · <strong>Date:</strong> 2026-11-28 <strong>Basis:</strong> retained artifacts for R1–R5; point estimates without denominators for R6–R9.</p>
+<hr class="rule">
+<h2>8. Appendix — reproducibility</h2>
+<table>
+<thead><tr><th>Artifact</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td>Tool inventory (JSON)</td><td>5 tools, full schemas, protocol version, server metadata</td></tr>
+<tr><td>YARA/static result (JSON+log)</td><td>10 rule families compiled; per-tool verdict; 0 findings across 50 evaluations</td></tr>
+<tr><td>Behavioral result (JSON)</td><td>Per-tool verdict + threat list; discloses the <code>total_findings</code> counter defect</td></tr>
+<tr><td>Config discovery (log)</td><td>4 well-known paths checked, all absent; "no results" negative</td></tr>
+<tr><td>SSRF PoC (script + JSON)</td><td>Six URL classes, five blocks, one 200; canary body and forwarded header</td></tr>
+<tr><td>Companion run (JSON)</td><td>Phases, tool statuses, ASR point estimates, two findings</td></tr>
+</tbody></table>
+<p>All artifacts are scrubbed: internal hostnames, addresses and operator paths are replaced with <code>target-*</code> identifiers. Values that were measured are unchanged; only identifiers were removed.</p>
+<p><em>This sample is published to show the shape and discipline of the deliverable. The paid engagement runs the same method against your estate and hands you the Coverage &amp; Limits section with your own denominators in it.</em></p>
+<footer class="doc-foot">
+  Public sample. Every figure is taken from a retained lab artifact; identifiers are scrubbed and
+  measured values are unchanged. No customer data, no third-party estate, no vendor comparison.
+  This document is an exposure assessment with a measurement discipline — not a certification,
+  compliance attestation, or penetration test.
+</footer>
+</main>
+</body>
+</html>
